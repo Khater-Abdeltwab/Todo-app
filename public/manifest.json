@@ -1,0 +1,30 @@
+{
+  "short_name": "Todo List",
+  "name": "Todo List App",
+  "description": "A beautiful and interactive Todo List application.",
+  "icons": [
+    {
+      "src": "/plus.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/plus.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/plus.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#374151",
+  "display": "standalone",
+  "orientation": "portrait"
+}
