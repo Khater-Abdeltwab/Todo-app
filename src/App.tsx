@@ -52,7 +52,7 @@ function App() {
             <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gray-700 scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100" />
           </div>
           <button onClick={addTask}
-            className="bg-gray-700 text-white py-2 w-11.5 rounded-md text-2xl cursor-pointer hover:bg-gray-800">+</button>
+            className="bg-gray-700 text-white py-2 px-4 rounded-md text-2xl cursor-pointer hover:bg-gray-800">+</button>
         </div>
         <div className="flex flex-col gap-2">
           {tasks.map((task) => (
@@ -89,8 +89,7 @@ function App() {
                   />
                 ) : (
                   <span
-                    onClick={() => startEdit(task.id, task.text)}
-                    className={`${task.completed ? 'line-through text-gray-400' : 'text-gray-700'} cursor-pointer select-none flex-1`}
+                    className={`${task.completed ? 'line-through text-gray-400' : 'text-gray-700'}select-none flex-1`}
                   >
                     {task.text}
                   </span>
