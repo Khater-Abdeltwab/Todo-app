@@ -73,22 +73,20 @@ function App() {
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
               viewBox="0 0 24 24" fill="none" stroke="currentColor"
               strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-              className={`lucide lucide-reply-icon lucide-reply transition-opacity duration-200 ${
-                deletedTask 
-                  ? 'cursor-pointer hover:text-gray-900 text-gray-600' 
-                  : 'opacity-30 cursor-not-allowed text-gray-400'
-              }`}
+              className={`lucide lucide-reply-icon lucide-reply transition-opacity duration-200 ${deletedTask
+                ? 'cursor-pointer hover:text-gray-900 text-gray-600'
+                : 'opacity-30 cursor-not-allowed text-gray-400'
+                }`}
               onClick={deletedTask ? handleReply : undefined}>
               <path d="M20 18v-2a4 4 0 0 0-4-4H4" /><path d="m9 17-5-5 5-5" />
             </svg>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
               viewBox="0 0 24 24" fill="none" stroke="currentColor"
               strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-              className={`lucide lucide-forward-icon lucide-forward transition-opacity duration-200 ${
-                restoredTask 
-                  ? 'cursor-pointer hover:text-gray-900 text-gray-600' 
-                  : 'opacity-30 cursor-not-allowed text-gray-400'
-              }`}
+              className={`lucide lucide-forward-icon lucide-forward transition-opacity duration-200 ${restoredTask
+                ? 'cursor-pointer hover:text-gray-900 text-gray-600'
+                : 'opacity-30 cursor-not-allowed text-gray-400'
+                }`}
               onClick={restoredTask ? handleForward : undefined}>
               <path d="m15 17 5-5-5-5" /><path d="M4 18v-2a4 4 0 0 1 4-4h12" />
             </svg>
