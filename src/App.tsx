@@ -2,18 +2,22 @@
 
 import { useRef, useState } from 'react'
 import usePersistTasks from './hooks/usePrsistTasks';
+import type { Task } from './types/Task';
 
 function App() {
   const { tasks, setTasks } = usePersistTasks();
   const newTaskref = useRef<HTMLInputElement>(null);
   const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
   const [editingText, setEditingText] = useState<string>('');
+  const [deletedTask, setDeletedTask] = useState<Task | null>(null);
+  const [restoredTask, setRestoredTask] = useState<Task | null>(null);
 
   const addTask = () => {
     const text = newTaskref.current?.value;
     if (!text) return;
     setTasks(prev => [...prev, { id: Date.now(), completed: false, text }]);
     newTaskref.current!.value = '';
+    setRestoredTask(null);
   };
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -21,10 +25,16 @@ function App() {
     }
   };
   const handleDelete = (id: number) => {
+    const taskToDelete = tasks.find(task => task.id === id);
+    if (taskToDelete) {
+      setDeletedTask(taskToDelete);
+      setRestoredTask(null);
+    }
     setTasks(prev => prev.filter((task) => task.id !== id));
   };
   const handleComplete = (id: number) => {
     setTasks(prev => prev.map((task) => task.id === id ? { ...task, completed: !task.completed } : task));
+    setRestoredTask(null);
   };
   const startEdit = (id: number, text: string) => {
     setEditingTaskId(id);
@@ -34,15 +44,56 @@ function App() {
     if (editingText.trim() === '') return;
     setTasks(prev => prev.map((task) => task.id === id ? { ...task, text: editingText } : task));
     setEditingTaskId(null);
+    setRestoredTask(null);
   };
   const cancelEdit = () => {
     setEditingTaskId(null);
+  };
+  const handleReply = () => {
+    if (deletedTask) {
+      setTasks(prev => [...prev, deletedTask]);
+      setRestoredTask(deletedTask);
+      setDeletedTask(null);
+    }
+  };
+  const handleForward = () => {
+    if (restoredTask) {
+      setTasks(prev => prev.filter((task) => task.id !== restoredTask.id));
+      setDeletedTask(restoredTask);
+      setRestoredTask(null);
+    }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="max-w-xl w-full flex flex-col gap-2 p-4">
-        <h1 className="text-2xl font-bold text-gray-700">Todo List</h1>
+        <div className="flex flex-row items-center gap-2 justify-between">
+          <h1 className="text-2xl font-bold text-gray-700">Todo List</h1>
+          <div className="flex gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+              className={`lucide lucide-reply-icon lucide-reply transition-opacity duration-200 ${
+                deletedTask 
+                  ? 'cursor-pointer hover:text-gray-900 text-gray-600' 
+                  : 'opacity-30 cursor-not-allowed text-gray-400'
+              }`}
+              onClick={deletedTask ? handleReply : undefined}>
+              <path d="M20 18v-2a4 4 0 0 0-4-4H4" /><path d="m9 17-5-5 5-5" />
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+              className={`lucide lucide-forward-icon lucide-forward transition-opacity duration-200 ${
+                restoredTask 
+                  ? 'cursor-pointer hover:text-gray-900 text-gray-600' 
+                  : 'opacity-30 cursor-not-allowed text-gray-400'
+              }`}
+              onClick={restoredTask ? handleForward : undefined}>
+              <path d="m15 17 5-5-5-5" /><path d="M4 18v-2a4 4 0 0 1 4-4h12" />
+            </svg>
+          </div>
+        </div>
         <div className='w-full flex gap-2'>
           <div className="relative flex-1 group">
             <input onKeyDown={handleKeyDown} ref={newTaskref}
@@ -112,7 +163,12 @@ function App() {
             </div>
           ))}
         </div>
-        <div>Remaining: {tasks.filter((task) => !task.completed).length}</div>
+        <div className="flex justify-between items-center">
+          <span>Remaining: {tasks.filter((task) => !task.completed).length}</span>
+          {deletedTask && (
+            <span className="text-sm text-gray-500">Last deleted: {deletedTask.text}</span>
+          )}
+        </div>
       </div>
     </div>
   )

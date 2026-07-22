@@ -3,35 +3,39 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/plus.svg" />
+  <link rel="icon" type="image/svg+xml" href="./plus.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>todo-list</title>
-  
+
   <!-- PWA Manifest & Theme Color -->
-  <link rel="manifest" href="/manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#374151" />
 
-  <!-- iOS Meta Tags -->
+  <!-- Mobile Web App Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Todo List" />
-  <link rel="apple-touch-icon" href="/plus.svg" />
+  <link rel="apple-touch-icon" href="./plus.svg" />
 </head>
 
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 
-  <!-- Service Worker Registration -->
+  <!-- Service Worker Registration (Disabled) -->
+  <!--
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
+        navigator.serviceWorker.register('./sw.js')
           .then((reg) => console.log('Service Worker Registered!', reg))
           .catch((err) => console.error('Service Worker registration failed:', err));
       });
     }
+  }
   </script>
+  -->
 </body>
 
 </html>
